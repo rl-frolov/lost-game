@@ -1,13 +1,23 @@
 cmake_minimum_required(VERSION 3.23.0)
 
-project(labyrinths_game_root VERSION 1.0.0)
+project(
+    Lost
+    VERSION 0.1.0
+    DESCRIPTION "The game about traversing labyrinths"
+    LANGUAGES CXX
+)
 
-# if(NOT CMAKE_BUILD_TYPE)
-#   set(CMAKE_BUILD_TYPE Release)
-# endif()
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+option(TESTING_ENABLED "Build unit and integration testing executables" ON)
 
-# add_compile_definitions(_GLIBCXX_USE_CXX11_ABI=1)
-# set(CMAKE_CXX_FLAGS "-D_GLIBCXX_USE_CXX11_ABI=1")
-# add_compile_options(-fPIC)
+add_compile_options(-Wall -Wextra -Werror -Wpedantic)
+find_package(Threads REQUIRED)
 
-add_subdirectory("game")
+add_subdirectory("src")
+
+if (TESTING_ENABLED)
+    include(CTest)
+    add_subdirectory("tests")
+endif()

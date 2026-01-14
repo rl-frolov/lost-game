@@ -8,9 +8,6 @@
         "folder": {
             "projectStatusVisibility": "hidden"
         },
-        "ctest": {
-            "projectStatusVisibility": "hidden"
-        },
         "cpack": {
             "projectStatusVisibility": "hidden"
         },
