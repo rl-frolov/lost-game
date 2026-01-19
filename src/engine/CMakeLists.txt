@@ -7,7 +7,10 @@ target_sources(
     BASE_DIRS
       "include/"
     FILES
-      "include/engine/map/public.hpp"
+      "include/engine/map/topology.hpp"
+      "include/engine/map/wall.hpp"
+      "include/engine/map/tile.hpp"
+      "include/engine/map/labyrinth.hpp"
 
   PRIVATE FILE_SET private_headers
     TYPE HEADERS
